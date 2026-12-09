@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FilmOra PREMIUM - Search</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Playfair+Display:wght@800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins'}
+body{background:#050508;color:#fff}
+header{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;background:rgba(5,5,8,.9);position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{font-family:'Playfair Display';font-size:26px}.logo i{color:#FFD700;font-style:normal}
+.logo span{font-family:'Poppins';font-size:9px;background:linear-gradient(45deg,#FFD700,#FFA500);color:#000;padding:3px 8px;border-radius:20px;font-weight:800;vertical-align:super}
+a{color:#fff;text-decoration:none;background:rgba(255,255,255,.1);padding:8px 16px;border-radius:20px;font-size:13px}
+.hero{padding:40px 20px;text-align:center;background:radial-gradient(600px 300px at 50% 0%,rgba(255,215,0,.2),transparent)}
+.hero h1{font-family:'Playfair Display';font-size:36px}.hero h1 span{color:#FFD700}
+.hero p{color:#999;font-size:13px;margin-top:8px}
+.search-box{max-width:500px;margin:22px auto 0;display:flex;gap:8px;background:rgba(255,255,255,.08);padding:6px;border-radius:40px;border:1px solid rgba(255,215,0,.3)}
+.search-box input{flex:1;background:transparent;border:none;outline:none;color:#fff;padding:12px 16px}
+.search-box button{background:linear-gradient(45deg,#FFD700,#FFA500);border:none;padding:12px 22px;border-radius:30px;font-weight:800;cursor:pointer;color:#000}
+.tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.tags button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:#ddd;padding:8px 16px;border-radius:20px;cursor:pointer}
+.tags button.active{background:#FFD700;color:#000;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:16px;padding:24px}
+.card{background:#121218;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);position:relative}
+.card img{width:100%;height:230px;object-fit:cover}
+.p-badge{position:absolute;top:10px;left:10px;background:linear-gradient(45deg,#FFD700,#FFA500);color:#000;font-size:10px;font-weight:800;padding:4px 8px;border-radius:20px}
+.cb{padding:11px}.cb h3{font-size:14px}.cb small{color:#999;font-size:11px}
+.watch{width:100%;background:linear-gradient(45deg,#FFD700,#FFA500);border:none;padding:9px;border-radius:10px;font-weight:800;margin-top:8px;cursor:pointer}
+.no{ text-align:center;color:#888;margin-top:40px;display:none}
+.no div{font-size:50px}
+</style>
+</head>
+<body>
+<header><div class="logo">Film<i>Ora</i> <span>PREMIUM</span></div><a href="index.html">← Home</a></header>
+<div class="hero">
+<h1>Search in <span>FilmOra</span></h1>
+<p>2,500+ Premium Movies • 4K Quality • Sinhala Subtitles</p>
+<div class="search-box"><input id="s" placeholder="✦ Movie නමක් Type කරන්න..."><button onclick="doSearch()">Search</button></div>
+<div class="tags">
+<button class="active" onclick="filterT('All',this)">✦ All</button>
+<button onclick="filterT('Sinhala',this)">🇱🇰 Sinhala</button>
+<button onclick="filterT('Hollywood',this)">🎬 Hollywood</button>
+<button onclick="filterT('Bollywood',this)">🎭 Bollywood</button>
+<button onclick="filterT('Tamil',this)">🎞️ Tamil</button>
+</div>
+</div>
+<div class="grid" id="grid"></div>
+<div class="no" id="no"><div>😢</div><p>Movie එක හම්බවුනේ නෑ. වෙන නමකින් හොයලා බලන්න.</p></div>
+<script>
+let movies=[
+{name:"Avengers Endgame",cat:"Hollywood",year:"2019",img:"https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg"},
+{name:"Kaduwa",cat:"Sinhala",year:"2022",img:"https://via.placeholder.com/300x430/FFD700/000?text=KADUWA"},
+{name:"Leo",cat:"Tamil",year:"2023",img:"https://image.tmdb.org/t/p/w500/pD6sL4vntUOXHmuvJkXo0D2rJf.jpg"},
+{name:"Jawan",cat:"Bollywood",year:"2023",img:"https://image.tmdb.org/t/p/w500/1Zx8QOeA2yLbZQcK6QzW0pZ8Z.jpg"},
+{name:"Avatar 2",cat:"Hollywood",year:"2022",img:"https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg"},
+{name:"Gajaman",cat:"Sinhala",year:"2023",img:"https://via.placeholder.com/300x430/FFD700/000?text=GAJAMAN"},
+{name:"John Wick 4",cat:"Hollywood",year:"2023",img:"https://image.tmdb.org/t/p/w500/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg"},
+{name:"Jailer",cat:"Tamil",year:"2023",img:"https://image.tmdb.org/t/p/w500/1TLE9x4yKjZ8jDkFgE1KkN1Y.jpg"},
+];
+let cur='All';
+function render(){
+let q=document.getElementById('s').value.toLowerCase();
+let f=movies.filter(m=>(cur=='All'||m.cat==cur)&&m.name.toLowerCase().includes(q));
+document.getElementById('grid').innerHTML=f.map(m=>`<div class="card"><span class="p-badge">✦ 4K</span><img src="${m.img}"><div class="cb"><h3>${m.name}</h3><small>${m.cat} • ${m.year}</small><button class="watch" onclick="location.href='movie.html'">▶ Watch Now</button></div></div>`).join('');
+document.getElementById('no').style.display=f.length?'none':'block';
+}
+function filterT(c,el){cur=c;document.querySelectorAll('.tags button').forEach(b=>b.classList.remove('active'));el.classList.add('active');render();}
+function doSearch(){render();}
+document.getElementById('s').addEventListener('input',render);
+render();
+</script>
+</body>
+</html>
