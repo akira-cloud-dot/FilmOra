@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FilmOra - Movie Details</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins'}
+body{background:#050508;color:#fff}
+header{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.6);position:fixed;top:0;left:0;right:0;z-index:10}
+.logo{font-size:24px;font-weight:800}.logo i{color:#FFD700;font-style:normal}
+.back{color:#fff;text-decoration:none;background:rgba(255,255,255,.1);padding:8px 16px;border-radius:20px;font-size:13px}
+.hero{height:55vh;background:url('https://image.tmdb.org/t/p/original/or06FN3Dka5tukK1e9sl16pB3iy.jpg') center/cover;position:relative;display:flex;align-items:flex-end}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,#050508 10%,transparent 70%)}
+.info{position:relative;z-index:2;padding:20px;display:flex;gap:16px;align-items:flex-end}
+.poster{width:130px;height:190px;border-radius:14px;border:2px solid #FFD700;object-fit:cover}
+.info h1{font-size:26px;line-height:1.1}.info p{color:#aaa;font-size:13px;margin-top:6px}
+.badge{background:linear-gradient(45deg,#FFD700,#FFA500);color:#000;font-size:11px;font-weight:800;padding:4px 10px;border-radius:20px}
+.content{padding:20px}
+.content h3{margin-bottom:8px}.content p{color:#bbb;font-size:14px;line-height:1.6}
+.btns{display:flex;gap:10px;margin:18px 0}
+.watch{flex:1;background:linear-gradient(45deg,#FFD700,#FFA500);color:#000;border:none;padding:14px;border-radius:30px;font-weight:800;cursor:pointer}
+.dl{flex:1;background:#00c853;color:#fff;text-decoration:none;text-align:center;padding:14px;border-radius:30px;font-weight:700}
+.cast{display:flex;gap:12px;overflow-x:auto;margin-top:12px}
+.cast div{text-align:center}
+.cast img{width:70px;height:70px;border-radius:50%;object-fit:cover;border:2px solid #333}
+.cast small{font-size:11px;color:#aaa}
+.video{margin-top:20px;position:relative;padding-top:56.25%;background:#000;border-radius:14px;overflow:hidden}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+</style>
+</head>
+<body>
+<header><div class="logo">Film<i>Ora</i></div><a class="back" href="index.html">← Back</a></header>
+<div class="hero"><div class="info">
+<img class="poster" src="https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg">
+<div><span class="badge">✦ PREMIUM 4K</span><h1>Avengers: Endgame</h1><p>⭐ 8.4 • 2019 • 3h 1m • Action / Sci-Fi</p></div>
+</div></div>
+<div class="content">
+<h3>📖 Story</h3>
+<p>Thanos ගේ Snap එකෙන් පස්සේ ඉතුරු වුන Avengers ලා ආයෙත් එකතු වෙලා ලෝකය බේරගන්න කරන අන්තිම සටන. Time Travel, Emotion, Action ඔක්කොම තියෙන ලෝකේ හොඳම Movie එක.</p>
+<div class="btns"><button class="watch" onclick="document.getElementById('player').src='https://www.youtube.com/embed/TcMBFSGVi1c?autoplay=1'">▶ Watch Now in 4K</button><a class="dl" href="https://drive.google.com" target="_blank">⬇ Download HD</a></div>
+<h3>🎬 Trailer / Watch</h3>
+<div class="video"><iframe id="player" src="" allowfullscreen></iframe></div>
+<h3 style="margin-top:20px">🌟 Cast</h3>
+<div class="cast">
+<div><img src="https://via.placeholder.com/70?text=RDJ"><br><small>Iron Man</small></div>
+<div><img src="https://via.placeholder.com/70?text=CE"><br><small>Captain</small></div>
+<div><img src="https://via.placeholder.com/70?text=TH"><br><small>Thor</small></div>
+<div><img src="https://via.placeholder.com/70?text=SM"><br><small>Spider-Man</small></div>
+</div>
+</div>
+</body>
+</html>
