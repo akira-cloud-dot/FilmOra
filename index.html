@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FilmOra PREMIUM - Watch in 4K</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Playfair+Display:wght@800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#050508;color:#fff;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(600px 300px at 80% -10%,rgba(255,215,0,.15),transparent),radial-gradient(500px 300px at 0% 20%,rgba(255,46,99,.12),transparent);pointer-events:none;z-index:0}
+header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:rgba(5,5,8,.7);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{font-family:'Playfair Display',serif;font-size:28px;letter-spacing:1px}
+.logo i{color:#FFD700;font-style:normal}
+.logo span{font-family:'Poppins';font-size:9px;background:linear-gradient(45deg,#FFD700,#FFA500);color:#000;padding:3px 8px;border-radius:20px;font-weight:800;vertical-align:super;margin-left:4px;letter-spacing:1px}
+.search{flex:1;max-width:340px;margin:0 12px}
+.search input{width:100%;padding:11px 18px;border-radius:30px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;outline:none}
+.search input::placeholder{color:#888}
+.top{display:flex;gap:8px;align-items:center}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:16px}
+.premium-btn{background:linear-gradient(45deg,#FFD700,#FFA500);color:#000;border:none;padding:10px 18px;border-radius:30px;font-weight:800;cursor:pointer;font-size:13px;box-shadow:0 5px 20px rgba(255,215,0,.3)}
+.login-btn{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);padding:10px 18px;border-radius:30px;font-weight:600;cursor:pointer}
+.hero{margin-top:68px;height:480px;position:relative;background:url('https://image.tmdb.org/t/p/original/or06FN3Dka5tukK1e9sl16pB3iy.jpg') center/cover;display:flex;align-items:flex-end;z-index:1}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,#050508 5%,transparent 55%),linear-gradient(to right,rgba(0,0,0,.9),transparent 70%)}
+.hero-c{position:relative;z-index:2;padding:35px 24px;max-width:650px}
+.premium-tag{background:linear-gradient(45deg,#FFD700,#FFA500);color:#000;padding:6px 14px;border-radius:20px;font-size:11px;font-weight:800;letter-spacing:1px}
+.hero-c h1{font-family:'Playfair Display',serif;font-size:48px;line-height:1.05;margin:16px 0 10px}
+.hero-c h1 span{color:#FFD700}
+.hero-c p{color:#ccc;font-size:14px;line-height:1.6}
+.meta-row{display:flex;gap:12px;margin-top:12px;font-size:12px;color:#aaa}
+.meta-row b{color:#FFD700}
+.btns{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.b1{background:linear-gradient(45deg,#FFD700,#FFA500);color:#000;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:800;font-size:14px;box-shadow:0 8px 25px rgba(255,215,0,.35)}
+.b2{background:rgba(255,255,255,.12);color:#fff;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:600;font-size:14px;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2)}
+.stats{display:flex;gap:20px;padding:22px 24px;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);padding:16px 20px;border-radius:16px;flex:1;text-align:center;backdrop-filter:blur(10px)}
+.stat b{font-size:20px;color:#FFD700;display:block}.stat small{color:#999;font-size:11px}
+.cats{display:flex;gap:10px;padding:8px 24px 18px;overflow-x:auto;position:relative;z-index:1}
+.cats button{background:rgba(255,255,255,.06);color:#ddd;border:1px solid rgba(255,255,255,.1);padding:11px 22px;border-radius:30px;cursor:pointer;white-space:nowrap}
+.cats button.active{background:linear-gradient(45deg,#FFD700,#FFA500);color:#000;font-weight:800;border:none}
+.sec{padding:5px 24px 14px;position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center}
+.sec h2{font-size:22px}.sec h2 span{color:#FFD700}
+.sec a{color:#FFD700;font-size:13px;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:18px;padding:0 24px 30px;position:relative;z-index:1}
+.card{background:#121218;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.08);transition:.35s;position:relative}
+.card:hover{transform:translateY(-8px) scale(1.02);border-color:#FFD700;box-shadow:0 15px 40px rgba(255,215,0,.2)}
+.card img{width:100%;height:240px;object-fit:cover;cursor:pointer}
+.p-badge{position:absolute;top:10px;left:10px;background:linear-gradient(45deg,#FFD700,#FFA500);color:#000;font-size:10px;font-weight:800;padding:4px 8px;border-radius:20px;z-index:2}
+.cb{padding:13px}.cb h3{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{display:flex;justify-content:space-between;margin-top:6px}.meta small{color:#999;font-size:11px}.rate{color:#FFD700;font-size:12px;font-weight:700}
+.row{display:flex;gap:8px;margin-top:11px}
+.watch{flex:1;background:linear-gradient(45deg,#FFD700,#FFA500);color:#000;border:none;padding:10px;border-radius:11px;font-weight:800;cursor:pointer;font-size:12px}
+.dl{flex:1;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;text-align:center;padding:10px;border-radius:11px;font-weight:600;font-size:12px;border:1px solid rgba(255,255,255,.15)}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:200;justify-content:center;align-items:center;padding:15px;backdrop-filter:blur(10px)}
+.modal.show{display:flex}
+.box{background:#121218;color:#fff;width:100%;max-width:600px;padding:24px;border-radius:22px;position:relative;border:1px solid rgba(255,215,0,.3);max-height:90vh;overflow:auto}
+.box input,.box select{width:100%;padding:13px;margin-bottom:11px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:#050508;color:#fff;outline:none}
+.box button{width:100%;padding:13px;background:linear-gradient(45deg,#FFD700,#FFA500);color:#000;border:none;border-radius:12px;font-weight:800;cursor:pointer}
+.close{position:absolute;top:12px;right:16px;font-size:24px;cursor:pointer;color:#FFD700}
+.video{position:relative;padding-top:56.25%;background:#000;border-radius:14px;overflow:hidden;border:1px solid #333}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+footer{text-align:center;padding:30px;color:#666;font-size:12px;position:relative;z-index:1}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">Film<i>Ora</i> <span>PREMIUM</span></div>
+<div class="search"><input id="search" placeholder="✦ Search Movies in 4K..."></div>
+<div class="top">
+<button class="icon-btn" onclick="alert('Premium Activated! ✨')">🔔</button>
+<button class="login-btn" onclick="openLogin()">Login</button>
+<button class="premium-btn" onclick="openAdmin()">+ Add Movie</button>
+</div>
+</header>
+
+<div class="hero"><div class="hero-c">
+<span class="premium-tag">✦ FILMORA PREMIUM • 4K ULTRA HD</span>
+<h1>Avengers: <span>Endgame</span><br>Experience in 4K</h1>
+<p>The World's Biggest Movie. Now Streaming in Premium 4K Quality with Sinhala Subtitles. No Ads. No Buffering.</p>
+<div class="meta-row"><span><b>⭐ 8.4</b> IMDb</span><span>• 2019</span><span>• 3h 1m</span><span>• <b>4K HDR</b></span></div>
+<div class="btns"><a class="b1" href="#" onclick="playVideo('TcMBFSGVi1c','Avengers Endgame');return false;">▶ Watch in 4K</a><a class="b2" href="#" onclick="openLogin();return false;">+ My List</a></div>
+</div></div>
+
+<div class="stats">
+<div class="stat"><b>2,500+</b><small>Movies</small></div>
+<div class="stat"><b>4K HDR</b><small>Quality</small></div>
+<div class="stat"><b>0 Ads</b><small>Premium</small></div>
+<div class="stat"><b>24/7</b><small>Support</small></div>
+</div>
+
+<div class="cats">
+<button class="active" onclick="filterCat('All',this)">✦ All</button>
+<button onclick="filterCat('Sinhala',this)">🇱🇰 Sinhala</button>
+<button onclick="filterCat('Hollywood',this)">🎬 Hollywood</button>
+<button onclick="filterCat('Bollywood',this)">🎭 Bollywood</button>
+<button onclick="filterCat('Tamil',this)">🎞️ Tamil</button>
+</div>
+
+<div class="sec"><h2>Trending <span>Premium</span></h2><a href="#">View All →</a></div>
+<div class="grid" id="grid"></div>
+
+<div class="modal" id="watchModal"><div class="box">
+<span class="close" onclick="closeWatch()">×</span>
+<h3 id="watchTitle">Now Playing</h3><p style="color:#FFD700;font-size:12px;margin:6px 0 14px">✦ PREMIUM 4K PLAYER</p>
+<div class="video"><iframe id="ytPlayer" src="" allowfullscreen></iframe></div>
+</div></div>
+
+<div class="modal" id="loginModal"><div class="box" style="max-width:380px;text-align:center">
+<span class="close" onclick="closeLogin()">×</span>
+<h2 style="font-family:'Playfair Display'">Welcome to FilmOra</h2><p style="color:#999;font-size:13px;margin:8px 0 16px">Premium Experience Awaits You</p>
+<input placeholder="📧 Email"><input type="password" placeholder="🔒 Password">
+<button onclick="doLogin()">Login to Premium</button>
+<button style="margin-top:10px;background:#fff;color:#111" onclick="doLogin()">G Continue with Google</button>
+</div></div>
+
+<div class="modal" id="adminModal"><div class="box">
+<span class="close" onclick="closeAdmin()">×</span>
+<h2>🎬 Add Premium Movie</h2><p style="font-size:12px;color:#999;margin:8px 0 14px">FilmOra Premium Collection එකට දාන්න</p>
+<input id="mName" placeholder="Movie නම">
+<select id="mCat"><option>Sinhala</option><option>Hollywood</option><option>Bollywood</option><option>Tamil</option></select>
+<input id="mYear" placeholder="Year">
+<input id="mImg" placeholder="Poster Image Link">
+<input id="mYt" placeholder="YouTube Video ID">
+<input id="mDl" placeholder="Download Link - Drive / Telegram">
+<button onclick="addMovie()">+ Add to Premium</button>
+</div></div>
+
+<footer>© 2026 FilmOra PREMIUM • Made in Sri Lanka 🇱🇰<br>Watch • Download • Enjoy in 4K</footer>
+
+<script>
+let movies=[
+{name:"Avengers Endgame",cat:"Hollywood",year:"2019",rate:"⭐ 8.4",img:"https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg",yt:"TcMBFSGVi1c",dl:"https://drive.google.com"},
+{name:"Kaduwa",cat:"Sinhala",year:"2022",rate:"⭐ 8.1",img:"https://via.placeholder.com/300x430/FFD700/000?text=KADUWA",yt:"TcMBFSGVi1c",dl:"https://drive.google.com"},
+{name:"Jawan",cat:"Bollywood",year:"2023",rate:"⭐ 7.0",img:"https://image.tmdb.org/t/p/w500/1Zx8QOeA2yLbZQcK6QzW0pZ8Z.jpg",yt:"TcMBFSGVi1c",dl:"https://drive.google.com"},
+{name:"Leo",cat:"Tamil",year:"2023",rate:"⭐ 7.2",img:"https://image.tmdb.org/t/p/w500/pD6sL4vntUOXHmuvJkXo0D2rJf.jpg",yt:"TcMBFSGVi1c",dl:"https://drive.google.com"},
+{name:"Avatar 2",cat:"Hollywood",year:"2022",rate:"⭐ 7.6",img:"https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg",yt:"TcMBFSGVi1c",dl:"https://drive.google.com"},
+{name:"Gajaman",cat:"Sinhala",year:"2023",rate:"⭐ 7.8",img:"https://via.placeholder.com/300x430/FFD700/000?text=GAJAMAN",yt:"TcMBFSGVi1c",dl:"https://drive.google.com"},
+{name:"John Wick 4",cat:"Hollywood",year:"2023",rate:"⭐ 7.7",img:"https://image.tmdb.org/t/p/w500/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg",yt:"TcMBFSGVi1c",dl:"https://drive.google.com"},
+{name:"Jailer",cat:"Tamil",year:"2023",rate:"⭐ 7.1",img:"https://image.tmdb.org/t/p/w500/1TLE9x4yKjZ8jDkFgE1KkN1Y.jpg",yt:"TcMBFSGVi1c",dl:"https://drive.google.com"},
+];
+let cur='All';
+function render(){
+let q=document.getElementById('search').value.toLowerCase();
+let f=movies.filter(m=>(cur=='All'||m.cat==cur)&&m.name.toLowerCase().includes(q));
+document.getElementById('grid').innerHTML=f.map(m=>`
+<div class="card">
+<span class="p-badge">✦ PREMIUM 4K</span>
+<img src="${m.img}" onclick="playVideo('${m.yt}','${m.name}')">
+<div class="cb"><h3>${m.name}</h3><div class="meta"><small>${m.cat} • ${m.year}</small><span class="rate">${m.rate}</span></div>
+<div class="row"><button class="watch" onclick="playVideo('${m.yt}','${m.name}')">▶ Watch</button><a class="dl" href="${m.dl}" target="_blank">⬇ Download</a></div>
+</div></div>`).join('');
+}
+function filterCat(c,el){cur=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));el.classList.add('active');render();}
+document.getElementById('search').addEventListener('input',render);
+function playVideo(id,t){document.getElementById('watchTitle').innerText=t;document.getElementById('ytPlayer').src='https://www.youtube.com/embed/'+id+'?autoplay=1';document.getElementById('watchModal').classList.add('show');}
+function closeWatch(){document.getElementById('ytPlayer').src='';document.getElementById('watchModal').classList.remove('show');}
+function openLogin(){document.getElementById('loginModal').classList.add('show');}
+function closeLogin(){document.getElementById('loginModal').classList.remove('show');}
+function doLogin(){alert('Welcome to FilmOra PREMIUM ✨');closeLogin();}
+function openAdmin(){document.getElementById('adminModal').classList.add('show');}
+function closeAdmin(){document.getElementById('adminModal').classList.remove('show');}
+function addMovie(){
+let n=document.getElementById('mName').value;let c=document.getElementById('mCat').value;let y=document.getElementById('mYear').value||'2024';
+let img=document.getElementById('mImg').value||'https://via.placeholder.com/300x430/FFD700/000?text='+n;
+let yt=document.getElementById('mYt').value;let dl=document.getElementById('mDl').value||'https://drive.google.com';
+if(!n||!yt){alert('Movie නමයි YouTube ID එකයි දාන්න!');return;}
+movies.unshift({name:n,cat:c,year:y,rate:"⭐ 7.5",img:img,yt:yt,dl:dl});render();closeAdmin();alert(n+' Added to FilmOra PREMIUM! ✨');
+}
+render();
+</script>
+</body>
+</html>
