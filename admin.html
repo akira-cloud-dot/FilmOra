@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FilmOra Admin - Dashboard</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#050508;color:#fff;display:flex}
+.sidebar{width:220px;background:#0a0a12;min-height:100vh;padding:20px;border-right:1px solid #222;position:fixed}
+.sidebar h2{color:#FFD700}.sidebar a{display:block;color:#ccc;text-decoration:none;padding:12px 10px;border-radius:10px;margin-top:8px}.sidebar a.active,.sidebar a:hover{background:#FFD700;color:#000;font-weight:700}
+.main{margin-left:220px;padding:24px;flex:1;width:100%}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin:18px 0}
+.card{background:#121218;border:1px solid #222;padding:18px;border-radius:16px;text-align:center}.card b{font-size:26px;color:#FFD700;display:block}.card small{color:#999}
+table{width:100%;border-collapse:collapse;background:#121218;border-radius:14px;overflow:hidden}
+th,td{padding:12px;text-align:left;font-size:13px}th{background:#1a1a26}tr{border-bottom:1px solid #222}
+input,select{padding:12px;border-radius:10px;border:1px solid #333;background:#050508;color:#fff;width:100%;margin-bottom:10px}
+button{padding:12px;background:linear-gradient(45deg,#FFD700,#FFA500);border:none;border-radius:10px;font-weight:800;cursor:pointer;width:100%;color:#000}
+.del{background:#ff2e63;color:#fff;padding:6px 12px;border-radius:20px;border:none;cursor:pointer}
+@media(max-width:700px){.sidebar{width:70px}.sidebar a span{display:none}.main{margin-left:70px}}
+</style>
+</head>
+<body>
+<div class="sidebar"><h2>FilmOra</h2><p style="font-size:11px;color:#888">ADMIN PANEL</p>
+<a href="index.html">🏠 <span>View Site</span></a>
+<a href="#" class="active">📊 <span>Dashboard</span></a>
+<a href="#">🎬 <span>Movies</span></a>
+<a href="#">👥 <span>Users</span></a>
+<a href="#">💰 <span>Earnings</span></a>
+</div>
+<div class="main">
+<h1>Welcome Back, Admin! 👋</h1><p style="color:#999;font-size:13px">FilmOra Premium Dashboard</p>
+<div class="cards">
+<div class="card"><b>2,540</b><small>Total Movies</small></div>
+<div class="card"><b>48K</b><small>Today Views</small></div>
+<div class="card"><b>12K</b><small>Downloads</small></div>
+<div class="card"><b>$128</b><small>Today Earnings</small></div>
+</div>
+<h3>➕ Add New Movie - YouTube + Download</h3><br>
+<input id="n" placeholder="Movie නම"><select><option>Sinhala</option><option>Hollywood</option><option>Bollywood</option><option>Tamil</option></select>
+<input placeholder="YouTube Video ID - TcMBFSGVi1c"><input placeholder="Download Link - Drive / Telegram"><input placeholder="Poster Image Link">
+<button onclick="alert('Movie Added to FilmOra! ❤️')">+ Add Movie to Site</button>
+<br><br><h3>🎬 Recent Movies</h3><br>
+<table><tr><th>Movie</th><th>Category</th><th>Views</th><th>Action</th></tr>
+<tr><td>Avengers Endgame</td><td>Hollywood</td><td>12,400</td><td><button class="del">Delete</button></td></tr>
+<tr><td>Kaduwa</td><td>Sinhala</td><td>8,200</td><td><button class="del">Delete</button></td></tr>
+<tr><td>Leo</td><td>Tamil</td><td>6,900</td><td><button class="del">Delete</button></td></tr>
+</table>
+</div>
+</body>
+</html>
