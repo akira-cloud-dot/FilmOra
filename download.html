@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FilmOra PREMIUM - Download</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Playfair+Display:wght@800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins'}
+body{background:#050508;color:#fff}
+header{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{font-family:'Playfair Display';font-size:26px}.logo i{color:#FFD700;font-style:normal}
+a{color:#fff;text-decoration:none;background:rgba(255,255,255,.1);padding:8px 16px;border-radius:20px;font-size:13px}
+.wrap{max-width:600px;margin:0 auto;padding:24px 20px;text-align:center}
+.poster{width:180px;height:260px;border-radius:18px;border:2px solid #FFD700;object-fit:cover;box-shadow:0 15px 40px rgba(255,215,0,.3)}
+h1{font-family:'Playfair Display';font-size:30px;margin-top:16px}
+.sub{color:#999;font-size:13px;margin-top:6px}
+.progress{height:8px;background:#222;border-radius:20px;margin:22px 0 8px;overflow:hidden}
+.bar{height:100%;width:0%;background:linear-gradient(90deg,#FFD700,#FFA500);transition:.3s}
+.opt{background:#121218;border:1px solid rgba(255,255,255,.1);padding:16px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;margin-top:12px;cursor:pointer;text-align:left}
+.opt.active{border-color:#FFD700;background:rgba(255,215,0,.08)}
+.opt b{font-size:14px}.opt small{color:#999;font-size:11px;display:block}
+.opt span{color:#FFD700;font-weight:800;font-size:13px}
+.dl-btn{width:100%;background:linear-gradient(45deg,#FFD700,#FFA500);color:#000;border:none;padding:16px;border-radius:30px;font-weight:800;font-size:16px;margin-top:20px;cursor:pointer;box-shadow:0 10px 30px rgba(255,215,0,.35)}
+.tele{background:#229ED9;color:#fff;text-decoration:none;display:block;padding:14px;border-radius:30px;font-weight:700;margin-top:12px}
+.note{color:#666;font-size:11px;margin-top:16px;line-height:1.5}
+</style>
+</head>
+<body>
+<header><div class="logo">Film<i>Ora</i></div><a href="index.html">← Home</a></header>
+<div class="wrap">
+<img class="poster" src="https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg">
+<h1>Avengers: Endgame</h1>
+<p class="sub">⭐ 8.4 • 2019 • Sinhala Subtitles • Premium 4K</p>
+<div style="text-align:left;margin-top:20px"><b>Choose Quality</b></div>
+<div class="opt active" onclick="sel(this)"><div><b>4K Ultra HD - 8GB</b><small>Best Quality • Dolby Atmos • Sinhala Sub</small></div><span>PREMIUM</span></div>
+<div class="opt" onclick="sel(this)"><div><b>1080p Full HD - 2.5GB</b><small>Good Quality • Sinhala Sub</small></div><span>FREE</span></div>
+<div class="opt" onclick="sel(this)"><div><b>720p HD - 1.2GB</b><small>Mobile • Fast Download</small></div><span>FREE</span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<p id="pct" style="font-size:12px;color:#FFD700">Ready to Download</p>
+<button class="dl-btn" onclick="startDl()">⬇ Download Now - 4K</button>
+<a class="tele" href="https://t.me/" target="_blank">📩 Download via Telegram</a>
+<p class="note">⚠️ Download Link එක Google Drive / Telegram එකෙන් එන්නේ. Download වුනේ නැත්නම් Telegram Channel එකෙන් ගන්න. Copyrighted content Download කිරීම නීති විරෝධී විය හැක - Trailer / ඔයාගේම Content වලට විතරක් භාවිතා කරන්න.</p>
+</div>
+<script>
+function sel(el){document.querySelectorAll('.opt').forEach(o=>o.classList.remove('active'));el.classList.add('active');}
+function startDl(){
+let w=0;let bar=document.getElementById('bar');let pct=document.getElementById('pct');
+let t=setInterval(()=>{w+=Math.random()*8;if(w>=100){w=100;clearInterval(t);pct.innerText='✅ Download Ready! Google Drive එකෙන් බාගන්න...';setTimeout(()=>{window.open('https://drive.google.com','_blank')},800);}else{pct.innerText='Downloading... '+Math.floor(w)+'%';}bar.style.width=w+'%';},200);
+}
+</script>
+</body>
+</html>
